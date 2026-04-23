@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handyman Brussels – Homme à tout faire à Bruxelles</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1A2E;
+    --green: #2D6A4F;
+    --green-light: #40916C;
+    --green-pale: #D8F3DC;
+    --sand: #F8F4EF;
+    --warm: #EEE8E0;
+    --muted: #7A7570;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248,244,239,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(26,26,46,0.08);
+  }
+
+  .logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .logo-mark {
+    background: var(--green);
+    color: var(--white);
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* LANGUAGE SWITCHER */
+  .lang-switcher {
+    display: flex;
+    gap: 0.2rem;
+    background: var(--warm);
+    border-radius: 50px;
+    padding: 0.25rem;
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--white);
+    padding: 0.65rem 1.3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 7rem 5% 5rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: var(--warm);
+    z-index: 0;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green-pale);
+    color: var(--green);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(2.6rem, 4.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-bottom: 2.2rem;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  .btn-green {
+    background: var(--green);
+    color: var(--white);
+    padding: 0.9rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+  }
+
+  .btn-green:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45,106,79,0.4);
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: var(--white);
+    padding: 0.9rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+  }
+
+  .btn-wa:hover {
+    background: #1ebe5d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.4s ease both;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .trust-item span { color: var(--green); font-size: 1rem; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .reviews-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: 0 8px 40px rgba(26,26,46,0.1);
+    margin-bottom: 1.2rem;
+  }
+
+  .stars {
+    color: #F5A623;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .reviewer-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .reviewer-sub { font-size: 0.75rem; color: var(--muted); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(26,26,46,0.07);
+  }
+
+  .stat-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--green);
+    display: block;
+  }
+
+  .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; font-weight: 500; }
+
+  /* SERVICES */
+  .services {
+    padding: 6rem 5%;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .services::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: 0.07;
+  }
+
+  .services .section-label { color: var(--green-pale); }
+  .services .section-title { color: var(--white); }
+  .services .section-sub { color: rgba(255,255,255,0.45); }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    margin-bottom: 0.7rem;
+  }
+
+  .section-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+    max-width: 520px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .srv-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 1.8rem;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  }
+
+  .srv-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--green-light);
+    transform: translateY(-4px);
+  }
+
+  .srv-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .srv-card h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .srv-card p { font-size: 0.87rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* PLATFORMS */
+  .platforms {
+    padding: 4rem 5%;
+    background: var(--green-pale);
+    text-align: center;
+  }
+
+  .platforms p {
+    font-size: 0.85rem;
+    color: var(--green);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .platform-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .platform-chip {
+    background: var(--white);
+    border-radius: 50px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px rgba(45,106,79,0.1);
+  }
+
+  .platform-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(45,106,79,0.2);
+  }
+
+  /* WHY */
+  .why {
+    padding: 6rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why-points { display: flex; flex-direction: column; gap: 1.4rem; }
+
+  .why-point {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 1.4rem;
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--warm);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .why-point:hover { border-color: var(--green-light); transform: translateX(4px); }
+
+  .why-icon {
+    width: 44px; height: 44px;
+    background: var(--green-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .why-point h4 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.98rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .why-point p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
+  /* GALLERY */
+  .gallery {
+    padding: 6rem 5%;
+    background: var(--sand);
+  }
+
+  .gallery-filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .gf-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(26,26,46,0.12);
+    background: transparent;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .gf-btn:hover { border-color: var(--green); color: var(--green); }
+
+  .gf-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .gallery-masonry {
+    columns: 4;
+    column-gap: 1rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--warm);
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,26,46,0.1);
+  }
+
+  .gallery-item.hidden {
+    display: none;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.03); }
+
+  .gallery-text {
+    padding: 1rem 1.2rem 1.2rem;
+  }
+
+  .gallery-text h4 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .gallery-text p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .gallery-caption { display: none; }
+
+  @media (max-width: 900px) { .gallery-masonry { columns: 3; } }
+  @media (max-width: 600px) { .gallery-masonry { columns: 2; } }
+
+  /* AREAS */
+  .areas {
+    padding: 5rem 5%;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .areas::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: var(--green);
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .areas .section-label { color: var(--green-pale); }
+  .areas .section-title { color: var(--white); max-width: 100%; text-align: center; }
+  .areas .section-sub { color: rgba(255,255,255,0.45); text-align: center; margin-left: auto; margin-right: auto; }
+
+  .areas-inner { position: relative; z-index: 1; text-align: center; }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .area-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    text-align: left;
+  }
+
+  .area-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--green-light);
+    transform: translateY(-2px);
+  }
+
+  .area-dot {
+    width: 8px; height: 8px;
+    background: var(--green-light);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .area-name {
+    font-size: 0.87rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+
+  .area-note {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.1rem;
+  }
+
+  .areas-cta {
+    margin-top: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green);
+    color: var(--white);
+    padding: 0.85rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.93rem;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.35);
+  }
+
+  .areas-cta:hover { background: var(--green-light); transform: translateY(-2px); }
+
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 6rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+
+  .cd-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .cd-icon {
+    width: 44px; height: 44px;
+    background: var(--warm);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .cd-item strong { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.2rem; }
+  .cd-item a, .cd-item span { font-size: 0.97rem; color: var(--ink); font-weight: 500; text-decoration: none; }
+  .cd-item a:hover { color: var(--green); }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid var(--warm);
+    box-shadow: 0 4px 30px rgba(26,26,46,0.06);
+  }
+
+  .contact-form h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .fg { margin-bottom: 1.1rem; }
+  .fg label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--ink); }
+
+  .fg input, .fg textarea, .fg select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--warm);
+    border-radius: 12px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.93rem;
+    color: var(--ink);
+    background: var(--sand);
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--green); }
+  .fg textarea { resize: vertical; min-height: 100px; }
+  .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--green);
+    color: var(--white);
+    padding: 0.95rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px rgba(45,106,79,0.3);
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: var(--green-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .logo { color: var(--white); }
+  footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+  /* FLOAT WA */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 200;
+    background: #25D366;
+    color: var(--white);
+    padding: 0.9rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: transform 0.2s;
+    animation: pulse 3s infinite;
+  }
+
+  .wa-float:hover { transform: scale(1.05); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7); }
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-bg { display: none; }
+    .hero-visual { display: none; }
+    .why { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    .fg-row { grid-template-columns: 1fr; }
+    .nav-right .nav-cta { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">🔧</div>
+    Handyman Brussels
+  </a>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('nl')">NL</button>
+    </div>
+    <a class="nav-cta" href="https://api.whatsapp.com/send?phone=32456125530" target="_blank">💬 WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">📍 <span data-fr="Bruxelles & environs" data-en="Brussels & surroundings" data-nl="Brussel & omgeving">Bruxelles & environs</span></div>
+    <h1 data-fr="Votre artisan de confiance,&nbsp;<em>disponible 24h/7j</em>" data-en="Your trusted handyman,&nbsp;<em>available 24/7</em>" data-nl="Uw betrouwbare klusjesman,&nbsp;<em>24/7 beschikbaar</em>">Votre artisan de confiance,&nbsp;<em>disponible 24h/7j</em></h1>
+    <p class="hero-desc" data-fr="Peinture, montage de meubles, plomberie, électricité, réparations — on s'occupe de tout avec soin et rapidité dans toute la région bruxelloise." data-en="Painting, furniture assembly, plumbing, electrical, repairs — we handle everything with care and speed across the Brussels region." data-nl="Schilderwerk, meubelmontage, loodgieterij, elektriciteit, reparaties — wij zorgen voor alles met zorg en snelheid in de hele Brusselse regio.">Peinture, montage de meubles, plomberie, électricité, réparations — on s'occupe de tout avec soin et rapidité dans toute la région bruxelloise.</p>
+    <div class="hero-actions">
+      <a class="btn-green" href="tel:+32456125530">
+        📞 <span data-fr="Appeler maintenant" data-en="Call now" data-nl="Bel nu">Appeler maintenant</span>
+      </a>
+      <a class="btn-wa" href="https://api.whatsapp.com/send?phone=32456125530" target="_blank">
+        💬 <span data-fr="Envoyer une photo" data-en="Send a photo" data-nl="Stuur een foto">Envoyer une photo</span>
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span>⭐</span> <span data-fr="5/5 sur Google" data-en="5/5 on Google" data-nl="5/5 op Google">5/5 sur Google</span></div>
+      <div class="trust-item"><span>⚡</span> <span data-fr="Réponse rapide" data-en="Fast response" data-nl="Snelle reactie">Réponse rapide</span></div>
+      <div class="trust-item"><span>💶</span> <span data-fr="Devis gratuit" data-en="Free quote" data-nl="Gratis offerte">Devis gratuit</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="reviews-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text" data-fr='"Travail impeccable, rapide et très professionnel. Je recommande vivement pour tous vos travaux à domicile !"' data-en='"Impeccable work, fast and very professional. Highly recommend for all your home repairs!"' data-nl='"Onberispelijk werk, snel en zeer professioneel. Ik beveel hen ten zeerste aan!"'>"Travail impeccable, rapide et très professionnel. Je recommande vivement pour tous vos travaux à domicile !"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#D8F3DC;">🙋</div>
+        <div>
+          <div class="reviewer-name">Marie V.</div>
+          <div class="reviewer-sub">Woluwe-Saint-Lambert · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-num">5.0</span>
+        <div class="stat-lbl">⭐ Google</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">24/7</span>
+        <div class="stat-lbl" data-fr="Disponible" data-en="Available" data-nl="Beschikbaar">Disponible</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">1h</span>
+        <div class="stat-lbl" data-fr="Réponse" data-en="Response" data-nl="Reactie">Réponse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label" data-fr="Nos services" data-en="Our services" data-nl="Onze diensten">Nos services</div>
+  <h2 class="section-title" data-fr="Tout ce dont votre maison a besoin" data-en="Everything your home needs" data-nl="Alles wat uw huis nodig heeft">Tout ce dont votre maison a besoin</h2>
+  <p class="section-sub" data-fr="Du plus petit coup de main au projet de rénovation, on s'adapte à votre budget et vos horaires." data-en="From the smallest task to a renovation project, we adapt to your budget and schedule." data-nl="Van de kleinste klus tot een renovatieproject, wij passen ons aan uw budget en schema aan.">Du plus petit coup de main au projet de rénovation, on s'adapte à votre budget et vos horaires.</p>
+
+  <div class="services-grid">
+    <div class="srv-card">
+      <span class="srv-icon">🪑</span>
+      <h3 data-fr="Montage de meubles" data-en="Furniture assembly" data-nl="Meubelmontage">Montage de meubles</h3>
+      <p data-fr="IKEA, Jysk, Vidaxl... Montage rapide et soigné de tous types de meubles." data-en="IKEA, Jysk, Vidaxl... Quick and careful assembly of all types of furniture." data-nl="IKEA, Jysk, Vidaxl... Snelle en zorgvuldige montage van alle soorten meubels.">IKEA, Jysk, Vidaxl... Montage rapide et soigné de tous types de meubles.</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🎨</span>
+      <h3 data-fr="Peinture & décoration" data-en="Painting & decoration" data-nl="Schilderwerk & decoratie">Peinture & décoration</h3>
+      <p data-fr="Rénovation complète ou retouches ponctuelles — intérieur et extérieur, propre et soigné." data-en="Full renovation or touch-ups — interior and exterior, clean and tidy." data-nl="Volledige renovatie of kleine herstellingen — binnen en buiten, netjes en verzorgd.">Rénovation complète ou retouches ponctuelles — intérieur et extérieur, propre et soigné.</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🚿</span>
+      <h3 data-fr="Petite plomberie" data-en="Small plumbing" data-nl="Kleine loodgieterij">Petite plomberie</h3>
+      <p data-fr="Robinets qui fuient, joints usés, installation de sanitaires — interventions rapides." data-en="Leaking taps, worn seals, sanitary installation — quick interventions." data-nl="Lekkende kranen, versleten afdichtingen, sanitaire installatie — snelle interventies.">Robinets qui fuient, joints usés, installation de sanitaires — interventions rapides.</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">💡</span>
+      <h3 data-fr="Petite électricité" data-en="Small electrical" data-nl="Kleine elektriciteit">Petite électricité</h3>
+      <p data-fr="Remplacement de prises, interrupteurs, luminaires — travaux électriques courants." data-en="Replacing sockets, switches, light fixtures — common electrical work." data-nl="Vervanging van stopcontacten, schakelaars, verlichtingsarmaturen — gangbaar elektriciteitswerk.">Remplacement de prises, interrupteurs, luminaires — travaux électriques courants.</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🔨</span>
+      <h3 data-fr="Bricolage général" data-en="General handyman" data-nl="Algemeen kluswerk">Bricolage général</h3>
+      <p data-fr="Étagères, fixations, portes, fenêtres — aucun travail n'est trop petit." data-en="Shelves, fixtures, doors, windows — no job is too small." data-nl="Planken, bevestigingen, deuren, ramen — geen klus is te klein.">Étagères, fixations, portes, fenêtres — aucun travail n'est trop petit.</p>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🏢</span>
+      <h3 data-fr="Bureaux & entreprises" data-en="Offices & businesses" data-nl="Kantoren & bedrijven">Bureaux & entreprises</h3>
+      <p data-fr="Maintenance et petits travaux pour professionnels — discret, rapide, efficace." data-en="Maintenance and small works for professionals — discreet, fast, efficient." data-nl="Onderhoud en kleine werkzaamheden voor professionals — discreet, snel, efficiënt.">Maintenance et petits travaux pour professionnels — discret, rapide, efficace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms">
+  <p data-fr="Également disponible sur" data-en="Also available on" data-nl="Ook beschikbaar op">Également disponible sur</p>
+  <div class="platform-logos">
+    <a class="platform-chip" href="https://ringtwice.be/fr/listworkers/74526-ledjon-b" target="_blank">Ringtwice ↗</a>
+    <a class="platform-chip" href="https://user.pwiic.com/fr-be/ledjon" target="_blank">Pwiic ↗</a>
+    <a class="platform-chip" href="https://www.needhelp.com/en-be/profile/1164049" target="_blank">Needhelp ↗</a>
+    <a class="platform-chip" href="https://maps.app.goo.gl/vxG4CMFamu52qkWZ7" target="_blank">Google ⭐ 5/5 ↗</a>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="pourquoi">
+  <div>
+    <div class="section-label" data-fr="Pourquoi nous" data-en="Why us" data-nl="Waarom wij">Pourquoi nous</div>
+    <h2 class="section-title" data-fr="Simple, honnête, et bien fait" data-en="Simple, honest, and well done" data-nl="Eenvoudig, eerlijk en goed gedaan">Simple, honnête, et bien fait</h2>
+    <p class="section-sub" data-fr="On est là pour résoudre vos problèmes, pas pour en créer de nouveaux." data-en="We're here to solve your problems, not create new ones." data-nl="Wij zijn er om uw problemen op te lossen, niet om nieuwe te creëren.">On est là pour résoudre vos problèmes, pas pour en créer de nouveaux.</p>
+  </div>
+  <div class="why-points">
+    <div class="why-point">
+      <div class="why-icon">⚡</div>
+      <div>
+        <h4 data-fr="Disponible 24h/7j" data-en="Available 24/7" data-nl="24/7 beschikbaar">Disponible 24h/7j</h4>
+        <p data-fr="Urgence ou planifié, on s'adapte à votre agenda. Réponse garantie sous une heure." data-en="Emergency or planned, we adapt to your schedule. Response guaranteed within one hour." data-nl="Noodgeval of gepland, wij passen ons aan uw schema aan. Reactie gegarandeerd binnen een uur.">Urgence ou planifié, on s'adapte à votre agenda. Réponse garantie sous une heure.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="why-icon">📸</div>
+      <div>
+        <h4 data-fr="Devis par photo WhatsApp" data-en="Quote by WhatsApp photo" data-nl="Offerte via WhatsApp foto">Devis par photo WhatsApp</h4>
+        <p data-fr="Envoyez une photo de votre problème et recevez un prix clair en quelques minutes." data-en="Send a photo of your problem and receive a clear price within minutes." data-nl="Stuur een foto van uw probleem en ontvang binnen enkele minuten een duidelijke prijs.">Envoyez une photo de votre problème et recevez un prix clair en quelques minutes.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="why-icon">💶</div>
+      <div>
+        <h4 data-fr="Tarifs transparents" data-en="Transparent pricing" data-nl="Transparante prijzen">Tarifs transparents</h4>
+        <p data-fr="Le prix convenu est le prix facturé. Pas de mauvaises surprises, jamais." data-en="The agreed price is the price invoiced. No nasty surprises, ever." data-nl="De afgesproken prijs is de gefactureerde prijs. Nooit onaangename verrassingen.">Le prix convenu est le prix facturé. Pas de mauvaises surprises, jamais.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="why-icon">⭐</div>
+      <div>
+        <h4 data-fr="5/5 étoiles sur Google" data-en="5/5 stars on Google" data-nl="5/5 sterren op Google">5/5 étoiles sur Google</h4>
+        <p data-fr="Des dizaines de clients satisfaits à Bruxelles — leurs avis parlent d'eux-mêmes." data-en="Dozens of satisfied clients in Brussels — their reviews speak for themselves." data-nl="Tientallen tevreden klanten in Brussel — hun recensies spreken voor zich.">Des dizaines de clients satisfaits à Bruxelles — leurs avis parlent d'eux-mêmes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="realisations">
+  <div class="section-label" data-fr="Nos réalisations" data-en="Our work" data-nl="Ons werk">Nos réalisations</div>
+  <h2 class="section-title" data-fr="Des travaux qui parlent d'eux-mêmes" data-en="Work that speaks for itself" data-nl="Werk dat voor zich spreekt">Des travaux qui parlent d'eux-mêmes</h2>
+  <p class="section-sub" data-fr="Un aperçu de nos interventions récentes à Bruxelles et dans les communes voisines." data-en="A glimpse of our recent work in Brussels and surrounding municipalities." data-nl="Een overzicht van ons recent werk in Brussel en omliggende gemeenten.">Un aperçu de nos interventions récentes à Bruxelles et dans les communes voisines.</p>
+
+  <div class="gallery-filters">
+    <button class="gf-btn active" onclick="filterGallery('all', event)" data-fr="Tout" data-en="All" data-nl="Alles">Tout</button>
+    <button class="gf-btn" onclick="filterGallery('meubles', event)" data-fr="Meubles" data-en="Furniture" data-nl="Meubels">Meubles</button>
+    <button class="gf-btn" onclick="filterGallery('peinture', event)" data-fr="Peinture" data-en="Painting" data-nl="Schilderwerk">Peinture</button>
+    <button class="gf-btn" onclick="filterGallery('reparation', event)" data-fr="Réparations" data-en="Repairs" data-nl="Reparaties">Réparations</button>
+  </div>
+
+  <div class="gallery-masonry" id="galleryGrid">
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/public/r/q/l/temp-hnpsamfglsntbkukywlc/1000071677-high.jpg?enable-io=true&enable=upscale&width=800" alt="Réparation à domicile" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Réparation à domicile" data-en="Home repair" data-nl="Huisreparatie">Réparation à domicile</h4>
+        <p data-fr="Intervention rapide chez un client à Woluwe — diagnostic, réparation et remise en état en une seule visite." data-en="Quick intervention at a client's home in Woluwe — diagnosis, repair and restoration in a single visit." data-nl="Snelle interventie bij een klant in Woluwe — diagnose, reparatie en herstel in één bezoek.">Intervention rapide chez un client à Woluwe — diagnostic, réparation et remise en état en une seule visite.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="meubles">
+      <img src="https://primary.jwwb.nl/public/r/q/l/temp-hnpsamfglsntbkukywlc/3d73dd48-ba2e-435a-8037-3e312e853971-1_all_311-high.jpg?enable-io=true&enable=upscale&width=800" alt="Montage de meubles" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Montage de meubles" data-en="Furniture assembly" data-nl="Meubelmontage">Montage de meubles</h4>
+        <p data-fr="Assemblage complet d'une bibliothèque pour un appartement à Etterbeek — montée, fixée au mur et prête à l'emploi en moins de 2 heures." data-en="Complete assembly of a bookcase for an apartment in Etterbeek — up, wall-mounted and ready in under 2 hours." data-nl="Volledige montage van een boekenkast voor een appartement in Etterbeek — omhoog, aan de muur bevestigd en klaar in minder dan 2 uur.">Assemblage complet d'une bibliothèque pour un appartement à Etterbeek — montée, fixée au mur et prête à l'emploi en moins de 2 heures.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="meubles">
+      <img src="https://primary.jwwb.nl/public/r/q/l/temp-hnpsamfglsntbkukywlc/1000064007-standard.webp?enable-io=true&enable=upscale&width=800" alt="Service montage meubles" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Étagères sur mesure" data-en="Custom shelving" data-nl="Maatwerk schappen">Étagères sur mesure</h4>
+        <p data-fr="Installation d'étagères flottantes dans un salon à Ixelles — perçage, chevilles, niveau vérifié à chaque étape pour un résultat impeccable." data-en="Installation of floating shelves in a living room in Ixelles — drilling, wall plugs, level checked at each step for a flawless result." data-nl="Installatie van zwevende planken in een woonkamer in Elsene — boren, pluggen, niveau gecontroleerd bij elke stap voor een vlekkeloos resultaat.">Installation d'étagères flottantes dans un salon à Ixelles — perçage, chevilles, niveau vérifié à chaque étape pour un résultat impeccable.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="peinture">
+      <img src="https://primary.jwwb.nl/public/r/q/l/temp-hnpsamfglsntbkukywlc/1000064016-high.webp?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Peinture intérieure" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Rafraîchissement d'un séjour" data-en="Living room refresh" data-nl="Woonkamer opfrisbeurt">Rafraîchissement d'un séjour</h4>
+        <p data-fr="Deux couches de peinture mate appliquées proprement dans un séjour à Schaerbeek — préparation des murs, protection des sols, résultat soigné sans débordement." data-en="Two coats of matte paint cleanly applied in a living room in Schaerbeek — wall preparation, floor protection, tidy result with no spillage." data-nl="Twee lagen matte verf netjes aangebracht in een woonkamer in Schaarbeek — wandvoorbereiding, vloerbescherming, verzorgd resultaat zonder morsen.">Deux couches de peinture mate appliquées proprement dans un séjour à Schaerbeek — préparation des murs, protection des sols, résultat soigné sans débordement.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/public/r/q/l/temp-hnpsamfglsntbkukywlc/1000064017-high.png?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Plomberie et électricité" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Petite plomberie & électricité" data-en="Minor plumbing & electrical" data-nl="Kleine loodgieterij & elektriciteit">Petite plomberie & électricité</h4>
+        <p data-fr="Remplacement d'un robinet de cuisine et installation d'une nouvelle prise électrique — deux interventions réalisées le même jour chez un propriétaire à Evere." data-en="Replacement of a kitchen tap and installation of a new power socket — two jobs completed the same day for a homeowner in Evere." data-nl="Vervanging van een keukenkraan en installatie van een nieuw stopcontact — twee klussen op dezelfde dag uitgevoerd bij een eigenaar in Evere.">Remplacement d'un robinet de cuisine et installation d'une nouvelle prise électrique — deux interventions réalisées le même jour chez un propriétaire à Evere.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="peinture">
+      <img src="https://primary.jwwb.nl/pexels/36/3616733.jpeg?enable-io=true&enable=upscale&width=800" alt="Peinture professionnelle" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Peinture professionnelle" data-en="Professional painting" data-nl="Professioneel schilderwerk">Peinture professionnelle</h4>
+        <p data-fr="Rénovation complète des murs et plafonds d'un appartement à louer — travail réalisé en deux jours pour que le propriétaire puisse accueillir ses locataires dans les temps." data-en="Full renovation of walls and ceilings in a rental apartment — completed in two days so the landlord could welcome tenants on time." data-nl="Volledige renovatie van muren en plafonds in een huurappartement — klaar in twee dagen zodat de verhuurder huurders op tijd kon ontvangen.">Rénovation complète des murs et plafonds d'un appartement à louer — travail réalisé en deux jours pour que le propriétaire puisse accueillir ses locataires dans les temps.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/pexels/68/6804583.jpeg?enable-io=true&enable=upscale&width=800" alt="Entretien bureau" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Entretien de bureau" data-en="Office maintenance" data-nl="Kantooronderhoud">Entretien de bureau</h4>
+        <p data-fr="Maintenance régulière pour une PME à Bruxelles-Ville — petites réparations, remplacement de luminaires et fixation de mobilier de bureau en une demi-journée." data-en="Regular maintenance for an SME in Brussels-City — minor repairs, light fitting replacements and office furniture fixing in half a day." data-nl="Regelmatig onderhoud voor een KMO in Brussel-Stad — kleine reparaties, armatuurvervangingen en kantoormeubelen vastzetten in een halve dag.">Maintenance régulière pour une PME à Bruxelles-Ville — petites réparations, remplacement de luminaires et fixation de mobilier de bureau en une demi-journée.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="meubles">
+      <img src="https://primary.jwwb.nl/pexels/56/5691502.jpeg?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Assemblage meubles IKEA" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Montage IKEA complet" data-en="Full IKEA assembly" data-nl="Volledige IKEA-montage">Montage IKEA complet</h4>
+        <p data-fr="Montage d'une chambre complète IKEA — armoire PAX, lit, chevet et bureau — en une journée pour un couple venant d'emménager à Auderghem." data-en="Full IKEA bedroom assembly — PAX wardrobe, bed, nightstand and desk — in one day for a couple who just moved into Auderghem." data-nl="Volledige IKEA slaapkamermontage — PAX kledingkast, bed, nachtkastje en bureau — op één dag voor een koppel dat net in Oudergem was ingetrokken.">Montage d'une chambre complète IKEA — armoire PAX, lit, chevet et bureau — en une journée pour un couple venant d'emménager à Auderghem.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="peinture">
+      <img src="https://primary.jwwb.nl/pexels/64/6474462.jpeg?enable-io=true&enable=upscale&width=800" alt="Services de peinture" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Remise à neuf avant vente" data-en="Pre-sale refresh" data-nl="Opfrisbeurt voor verkoop">Remise à neuf avant vente</h4>
+        <p data-fr="Rafraîchissement complet d'un appartement avant mise en vente à Uccle — peinture des murs, retouches des boiseries et nettoyage fin pour maximiser la première impression." data-en="Full refresh of an apartment before sale in Uccle — wall painting, woodwork touch-ups and detailed cleaning to maximise first impressions." data-nl="Volledige opfrisbeurt van een appartement voor verkoop in Ukkel — muren schilderen, houtwerk bijwerken en gedetailleerd reinigen om de eerste indruk te maximaliseren.">Rafraîchissement complet d'un appartement avant mise en vente à Uccle — peinture des murs, retouches des boiseries et nettoyage fin pour maximiser la première impression.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/pexels/10/10473000.jpeg?enable-io=true&enable=upscale&width=800" alt="Petite plomberie" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Fuite réparée en urgence" data-en="Emergency leak repair" data-nl="Urgente lekreparatie">Fuite réparée en urgence</h4>
+        <p data-fr="Intervention d'urgence pour une fuite sous évier à Woluwe-Saint-Pierre — joint remplacé, tuyau resserré, dégât des eaux évité. Appel reçu à 9h, réparation terminée avant midi." data-en="Emergency call-out for an under-sink leak in Woluwe-Saint-Pierre — seal replaced, pipe tightened, water damage avoided. Call received at 9am, repair done before noon." data-nl="Spoedinterventie voor een lek onder een gootsteen in Sint-Pieters-Woluwe — afdichting vervangen, buis aangedraaid, waterschade voorkomen. Oproep om 9u, reparatie klaar voor de middag.">Intervention d'urgence pour une fuite sous évier à Woluwe-Saint-Pierre — joint remplacé, tuyau resserré, dégât des eaux évité. Appel reçu à 9h, réparation terminée avant midi.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="meubles">
+      <img src="https://primary.jwwb.nl/pexels/72/7217752.jpeg?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Montage rapide" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Canapé & table basse montés" data-en="Sofa & coffee table assembled" data-nl="Bank & salontafel gemonteerd">Canapé & table basse montés</h4>
+        <p data-fr="Montage d'un canapé modulable et d'une table basse pour un locataire à Saint-Gilles — le tout installé proprement en moins d'une heure, salon prêt pour le week-end." data-en="Assembly of a modular sofa and coffee table for a tenant in Saint-Gilles — everything neatly installed in under an hour, living room ready for the weekend." data-nl="Montage van een modulaire bank en salontafel voor een huurder in Sint-Gillis — alles netjes geïnstalleerd in minder dan een uur, woonkamer klaar voor het weekend.">Montage d'un canapé modulable et d'une table basse pour un locataire à Saint-Gilles — le tout installé proprement en moins d'une heure, salon prêt pour le week-end.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="peinture">
+      <img src="https://primary.jwwb.nl/pexels/57/5767799.jpeg?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Rénovation peinture" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Couleur & décoration" data-en="Colour & decoration" data-nl="Kleur & decoratie">Couleur & décoration</h4>
+        <p data-fr="Transformation d'une pièce terne en espace chaleureux à Jette — conseil couleur inclus, application soignée sur deux murs d'accent pour un rendu moderne et personnel." data-en="Turning a dull room into a warm space in Jette — colour advice included, careful application on two feature walls for a modern and personal result." data-nl="Een saaie kamer omtoveren tot een warme ruimte in Jette — kleuradvies inbegrepen, zorgvuldige toepassing op twee accentmuren voor een modern en persoonlijk resultaat.">Transformation d'une pièce terne en espace chaleureux à Jette — conseil couleur inclus, application soignée sur deux murs d'accent pour un rendu moderne et personnel.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/pexels/44/442160.jpeg?enable-io=true&enable=upscale&crop=1.4286%3A1&width=800" alt="Électricité et plomberie" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Mise aux normes électriques" data-en="Electrical compliance work" data-nl="Elektrische conformiteit">Mise aux normes électriques</h4>
+        <p data-fr="Remplacement de prises et interrupteurs vétustes dans une maison des années 70 à Molenbeek — mise en conformité partielle réalisée proprement avant inspection." data-en="Replacement of worn sockets and switches in a 1970s house in Molenbeek — partial compliance work done neatly ahead of inspection." data-nl="Vervanging van versleten stopcontacten en schakelaars in een huis uit de jaren 70 in Molenbeek — gedeeltelijk conformiteitswerk netjes uitgevoerd vóór inspectie.">Remplacement de prises et interrupteurs vétustes dans une maison des années 70 à Molenbeek — mise en conformité partielle réalisée proprement avant inspection.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/pexels/88/8832026.jpeg?enable-io=true&enable=upscale&crop=1.388%3A1&width=800" alt="Réparation portes et serrures" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Réparation porte & serrure" data-en="Door & lock repair" data-nl="Deur & slotreparatie">Réparation porte & serrure</h4>
+        <p data-fr="Porte d'entrée qui coinçait et serrure défaillante dans un appartement à Etterbeek — charnières réglées, serrure remplacée, porte qui ferme parfaitement en 45 minutes." data-en="Front door sticking and faulty lock in an apartment in Etterbeek — hinges adjusted, lock replaced, door closing perfectly in 45 minutes." data-nl="Voordeur die klemde en defect slot in een appartement in Etterbeek — scharnieren afgesteld, slot vervangen, deur sluit perfect in 45 minuten.">Porte d'entrée qui coinçait et serrure défaillante dans un appartement à Etterbeek — charnières réglées, serrure remplacée, porte qui ferme parfaitement en 45 minutes.</p>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-cat="reparation">
+      <img src="https://primary.jwwb.nl/pexels/49/4981802.jpeg?enable-io=true&enable=upscale&crop=1.3527%3A1&width=800" alt="Travaux généraux" loading="lazy">
+      <div class="gallery-text">
+        <h4 data-fr="Coup de main général" data-en="General help" data-nl="Algemene hulp">Coup de main général</h4>
+        <p data-fr="Liste de petits travaux pour un locataire partant à Schaerbeek — trous bouchés, peinture retouchée, vis resserrées. Tout réglé en une demi-journée pour récupérer la caution." data-en="Punch list for a departing tenant in Schaerbeek — holes filled, paint touched up, screws tightened. Everything sorted in half a day to recover the deposit." data-nl="Opleverpuntenlijst voor een vertrekkende huurder in Schaarbeek — gaten gevuld, verf bijgewerkt, schroeven aangedraaid. Alles geregeld in een halve dag om de borg terug te krijgen.">Liste de petits travaux pour un locataire partant à Schaerbeek — trous bouchés, peinture retouchée, vis resserrées. Tout réglé en une demi-journée pour récupérer la caution.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" id="zones">
+  <div class="areas-inner">
+    <div class="section-label" data-fr="Zones d'intervention" data-en="Areas we serve" data-nl="Werkgebied">Zones d'intervention</div>
+    <h2 class="section-title" data-fr="On intervient dans toute la région bruxelloise" data-en="We serve the entire Brussels region" data-nl="Wij werken in de hele Brusselse regio">On intervient dans toute la région bruxelloise</h2>
+    <p class="section-sub" data-fr="Vous ne voyez pas votre commune ? Contactez-nous — on s'arrange." data-en="Don't see your area? Contact us — we'll work it out." data-nl="Staat uw gemeente er niet bij? Neem contact op — we regelen het.">Vous ne voyez pas votre commune ? Contactez-nous — on s'arrange.</p>
+
+    <div class="areas-grid">
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Woluwe-Saint-Lambert</div><div class="area-note">1200</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Woluwe-Saint-Pierre</div><div class="area-note">1150</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Etterbeek</div><div class="area-note">1040</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Ixelles</div><div class="area-note">1050</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Schaerbeek</div><div class="area-note">1030</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Evere</div><div class="area-note">1140</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Uccle</div><div class="area-note">1180</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Bruxelles-Ville</div><div class="area-note">1000</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Saint-Gilles</div><div class="area-note">1060</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Auderghem</div><div class="area-note">1160</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Watermael-Boitsfort</div><div class="area-note">1170</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Forest</div><div class="area-note">1190</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Anderlecht</div><div class="area-note">1070</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Molenbeek</div><div class="area-note">1080</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Jette</div><div class="area-note">1090</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Ganshoren</div><div class="area-note">1083</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Berchem-Sainte-Agathe</div><div class="area-note">1082</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Koekelberg</div><div class="area-note">1081</div></div></div>
+      <div class="area-card"><div class="area-dot"></div><div><div class="area-name">Saint-Josse-ten-Noode</div><div class="area-note">1210</div></div></div>
+    </div>
+
+    <a class="areas-cta" href="#contact">
+      💬 <span data-fr="Demander un devis pour ma zone" data-en="Request a quote for my area" data-nl="Offerte aanvragen voor mijn zone">Demander un devis pour ma zone</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="section-label" data-fr="Contact" data-en="Contact" data-nl="Contact">Contact</div>
+    <h2 class="section-title" data-fr="Parlons de votre projet" data-en="Let's talk about your project" data-nl="Laten we praten over uw project">Parlons de votre projet</h2>
+    <p class="section-sub" data-fr="Envoyez une photo sur WhatsApp pour un devis rapide, ou remplissez le formulaire." data-en="Send a photo on WhatsApp for a quick quote, or fill in the form." data-nl="Stuur een foto via WhatsApp voor een snelle offerte, of vul het formulier in.">Envoyez une photo sur WhatsApp pour un devis rapide, ou remplissez le formulaire.</p>
+    <div class="contact-details">
+      <div class="cd-item">
+        <div class="cd-icon">💬</div>
+        <div>
+          <strong>WhatsApp</strong>
+          <a href="https://api.whatsapp.com/send?phone=32456125530" target="_blank">+32 456 12 55 30</a>
+        </div>
+      </div>
+      <div class="cd-item">
+        <div class="cd-icon">📧</div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:info@handymanbrussels.com">info@handymanbrussels.com</a>
+        </div>
+      </div>
+      <div class="cd-item">
+        <div class="cd-icon">🕐</div>
+        <div>
+          <strong data-fr="Disponibilité" data-en="Availability" data-nl="Beschikbaarheid">Disponibilité</strong>
+          <span data-fr="24h/7j — toujours joignable" data-en="24/7 — always reachable" data-nl="24/7 — altijd bereikbaar">24h/7j — toujours joignable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3 data-fr="Demande de devis gratuit" data-en="Free quote request" data-nl="Gratis offerte aanvragen">Demande de devis gratuit</h3>
+    <div class="fg-row">
+      <div class="fg">
+        <label data-fr="Prénom" data-en="First name" data-nl="Voornaam">Prénom</label>
+        <input type="text" placeholder="Jean">
+      </div>
+      <div class="fg">
+        <label data-fr="Nom" data-en="Last name" data-nl="Naam">Nom</label>
+        <input type="text" placeholder="Dupont">
+      </div>
+    </div>
+    <div class="fg">
+      <label data-fr="Téléphone / WhatsApp" data-en="Phone / WhatsApp" data-nl="Telefoon / WhatsApp">Téléphone / WhatsApp</label>
+      <input type="tel" placeholder="+32 4xx xx xx xx">
+    </div>
+    <div class="fg">
+      <label data-fr="Type de service" data-en="Service type" data-nl="Type dienst">Type de service</label>
+      <select>
+        <option data-fr="Choisissez..." data-en="Choose..." data-nl="Kies...">Choisissez...</option>
+        <option data-fr="Montage de meubles" data-en="Furniture assembly" data-nl="Meubelmontage">Montage de meubles</option>
+        <option data-fr="Peinture" data-en="Painting" data-nl="Schilderwerk">Peinture</option>
+        <option data-fr="Plomberie" data-en="Plumbing" data-nl="Loodgieterij">Plomberie</option>
+        <option data-fr="Électricité" data-en="Electrical" data-nl="Elektriciteit">Électricité</option>
+        <option data-fr="Bricolage général" data-en="General handyman" data-nl="Algemeen kluswerk">Bricolage général</option>
+        <option data-fr="Autre" data-en="Other" data-nl="Andere">Autre</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label data-fr="Décrivez votre besoin" data-en="Describe your need" data-nl="Omschrijf uw behoefte">Décrivez votre besoin</label>
+      <textarea data-fr-placeholder="Dites-nous ce dont vous avez besoin..." data-en-placeholder="Tell us what you need..." data-nl-placeholder="Vertel ons wat u nodig heeft..." placeholder="Dites-nous ce dont vous avez besoin..."></textarea>
+    </div>
+    <button class="btn-submit" data-fr="Envoyer ma demande →" data-en="Send my request →" data-nl="Stuur mijn aanvraag →">Envoyer ma demande →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#">
+    <div class="logo-mark">🔧</div>
+    Handyman Brussels
+  </a>
+  <p data-fr="© 2026 Handyman Brussels · Bruxelles, Belgique" data-en="© 2026 Handyman Brussels · Brussels, Belgium" data-nl="© 2026 Handyman Brussels · Brussel, België">© 2026 Handyman Brussels · Bruxelles, Belgique</p>
+  <p>info@handymanbrussels.com</p>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://api.whatsapp.com/send?phone=32456125530" target="_blank">
+  💬 <span data-fr="Devis rapide" data-en="Quick quote" data-nl="Snelle offerte">Devis rapide</span>
+</a>
+
+<script>
+function filterGallery(cat, event) {
+  document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+}
+
+function setLang(lang) {
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+  // Update all text elements
+  document.querySelectorAll(`[data-${lang}]`).forEach(el => {
+    const val = el.getAttribute(`data-${lang}`);
+    if (!val) return;
+
+    // Handle elements with HTML (like h1 with <em>)
+    if (val.includes('<')) {
+      el.innerHTML = val;
+    } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'BUTTON') {
+      if (el.tagName === 'BUTTON') el.textContent = val;
+      else el.placeholder = val;
+    } else if (el.tagName === 'OPTION') {
+      el.textContent = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+
+  // Handle textarea placeholders separately
+  document.querySelectorAll(`[data-${lang}-placeholder]`).forEach(el => {
+    el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+  });
+
+  // Update filter buttons text
+  document.querySelectorAll('.gf-btn').forEach(btn => {
+    const val = btn.getAttribute(`data-${lang}`);
+    if (val) btn.textContent = val;
+  });
+
+  document.documentElement.lang = lang;
+}
+</script>
+
+</body>
+</html>
