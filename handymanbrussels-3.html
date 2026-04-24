@@ -753,6 +753,198 @@
 
   .btn-submit:hover { background: var(--green-light); transform: translateY(-2px); }
 
+  /* REVIEWS CAROUSEL */
+  .reviews {
+    padding: 6rem 5%;
+    background: var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .reviews::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 350px; height: 350px;
+    background: var(--green);
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .reviews .section-label { color: var(--green-pale); }
+  .reviews .section-title { color: var(--white); }
+  .reviews .section-sub { color: rgba(255,255,255,0.45); }
+
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .reviews-score {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+  }
+
+  .score-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .score-stars { color: #F5A623; font-size: 1rem; letter-spacing: 2px; }
+  .score-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; }
+
+  .carousel-track-wrap {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.2rem;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 1.8rem;
+    min-width: 340px;
+    max-width: 340px;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .review-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--green-light);
+  }
+
+  .review-card .stars {
+    color: #F5A623;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .review-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 1.3rem;
+    font-style: italic;
+  }
+
+  .review-card .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .review-card .reviewer-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--green);
+    font-weight: 700;
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+
+  .review-card .reviewer-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .review-card .reviewer-sub {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.1rem;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .carousel-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: var(--white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .carousel-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .carousel-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, width 0.2s;
+    padding: 0;
+  }
+
+  .carousel-dot.active {
+    background: var(--green-light);
+    width: 20px;
+    border-radius: 3px;
+  }
+
+  .google-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    margin-left: auto;
+    transition: background 0.2s;
+  }
+
+  .google-badge:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+
   /* FOOTER */
   footer {
     background: var(--ink);
@@ -853,12 +1045,12 @@
   <div class="hero-visual">
     <div class="reviews-card">
       <div class="stars">★★★★★</div>
-      <p class="review-text" data-fr='"Travail impeccable, rapide et très professionnel. Je recommande vivement pour tous vos travaux à domicile !"' data-en='"Impeccable work, fast and very professional. Highly recommend for all your home repairs!"' data-nl='"Onberispelijk werk, snel en zeer professioneel. Ik beveel hen ten zeerste aan!"'>"Travail impeccable, rapide et très professionnel. Je recommande vivement pour tous vos travaux à domicile !"</p>
+      <p class="review-text" id="heroReviewText">"Ledjon is a top-notch handyman here in Brussels. He is incredibly versatile and recently did a fantastic job with a shower unclogging. Professional, very polite, and his work is impeccable."</p>
       <div class="reviewer">
-        <div class="reviewer-avatar" style="background:#D8F3DC;">🙋</div>
+        <div class="reviewer-avatar" style="background:#D8F3DC;">⭐</div>
         <div>
-          <div class="reviewer-name">Marie V.</div>
-          <div class="reviewer-sub">Woluwe-Saint-Lambert · Google</div>
+          <div class="reviewer-name" id="heroReviewName">Client vérifié</div>
+          <div class="reviewer-sub">Google · 5/5</div>
         </div>
       </div>
     </div>
@@ -1209,6 +1401,98 @@
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="reviews" id="avis">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label" data-fr="Avis clients" data-en="Client reviews" data-nl="Klantbeoordelingen">Avis clients</div>
+      <h2 class="section-title" data-fr="Ce que disent nos clients" data-en="What our clients say" data-nl="Wat onze klanten zeggen">Ce que disent nos clients</h2>
+    </div>
+    <div class="reviews-score">
+      <div class="score-num">5.0</div>
+      <div>
+        <div class="score-stars">★★★★★</div>
+        <div class="score-label">Google · 5 avis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ledjon is a top-notch handyman here in Brussels. He is incredibly versatile and recently did a fantastic job with a shower unclogging. He's professional, very polite, and his work is impeccable. Highly recommended for anyone looking for reliable help!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">C</div>
+          <div>
+            <div class="reviewer-name">Client vérifié</div>
+            <div class="reviewer-sub">Google · 5/5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ledjon helped me hang some lamps and swiftly re-installed our previously dismantled large IKEA wardrobe, which was a tricky task. Good communication and efficient service. I would definitely recommend him for any work around the house!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">M</div>
+          <div>
+            <div class="reviewer-name">Client vérifié</div>
+            <div class="reviewer-sub">Google · 5/5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ledjon is a skilled and efficient professional. He hung our curtains and wired up all our lights very well with speed and professionalism — polite, on time, fair price, and his work still looks great in our home 6 months later. Would highly recommend!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <div class="reviewer-name">Client vérifié</div>
+            <div class="reviewer-sub">Google · 5/5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ledjon provides an excellent service. He was thorough, efficient, conscientious, and extremely neat with his work. I would recommend him to anyone looking for a handyman in Brussels."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Client vérifié</div>
+            <div class="reviewer-sub">Google · 5/5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ledjon is very professional — super responsive and always able to help or give you an alternative when needed. Very responsible with time, works fast and very clean! On top of that, he speaks English very well. I will definitely hire him again!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Client vérifié</div>
+            <div class="reviewer-sub">Google · 5/5</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="prevBtn" onclick="moveCarousel(-1)">←</button>
+    <button class="carousel-btn" id="nextBtn" onclick="moveCarousel(1)">→</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <a class="google-badge" href="https://maps.app.goo.gl/vxG4CMFamu52qkWZ7" target="_blank">
+      Voir sur Google Maps ↗
+    </a>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <a class="logo" href="#">
@@ -1225,6 +1509,79 @@
 </a>
 
 <script>
+  // CAROUSEL
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  const cards = track ? Array.from(track.querySelectorAll('.review-card')) : [];
+  let current = 0;
+  let autoTimer;
+
+  function getVisible() {
+    return window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  }
+
+  function buildDots() {
+    if (!dotsContainer) return;
+    dotsContainer.innerHTML = '';
+    const count = Math.ceil(cards.length / getVisible());
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('button');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => { goTo(i); resetAuto(); };
+      dotsContainer.appendChild(d);
+    }
+  }
+
+  function goTo(index) {
+    if (!cards.length) return;
+    const visible = getVisible();
+    const max = Math.ceil(cards.length / visible) - 1;
+    current = Math.max(0, Math.min(index, max));
+    const cardWidth = cards[0].offsetWidth + 19;
+    track.style.transform = `translateX(-${current * visible * cardWidth}px)`;
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function moveCarousel(dir) {
+    const visible = getVisible();
+    const max = Math.ceil(cards.length / visible) - 1;
+    const next = current + dir;
+    goTo(next > max ? 0 : next < 0 ? max : next);
+    resetAuto();
+  }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => moveCarousel(1), 4500);
+  }
+
+  // Hero review auto-cycle
+  const heroReviews = [
+    '"Ledjon is a top-notch handyman. Incredibly versatile, professional, very polite, and his work is impeccable."',
+    '"Good communication and efficient service. I would definitely recommend him for any work around the house!"',
+    '"Polite, on time, fair price — and his work still looks great in our home 6 months later."',
+    '"Thorough, efficient, conscientious, and extremely neat. I would recommend him to anyone."',
+    '"Super responsive, works fast and very clean. I will definitely hire him again!"'
+  ];
+  let heroIdx = 0;
+  const heroText = document.getElementById('heroReviewText');
+  if (heroText) {
+    heroText.style.transition = 'opacity 0.35s';
+    setInterval(() => {
+      heroText.style.opacity = '0';
+      setTimeout(() => {
+        heroIdx = (heroIdx + 1) % heroReviews.length;
+        heroText.textContent = heroReviews[heroIdx];
+        heroText.style.opacity = '1';
+      }, 350);
+    }, 4500);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { buildDots(); resetAuto(); });
+  window.addEventListener('resize', () => { buildDots(); goTo(0); });
+
 function filterGallery(cat, event) {
   document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
   event.target.classList.add('active');
